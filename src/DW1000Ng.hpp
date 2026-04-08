@@ -72,6 +72,14 @@ namespace DW1000Ng {
 	*/
 	void initializeNoInterrupt(uint8_t ss, uint8_t rst, SPIClass&spi = SPI);
 	
+
+	/* SNIFF mode: onTime_PAC минимум 2, offTime_us в мкс */
+    void enableSniffMode(uint8_t onTime_PAC, uint8_t offTime_us);
+	void disableSniffMode();
+	uint32_t readSniffRegister();
+	uint32_t readSniffRegister();
+	uint32_t readPMSC_CTRL1();
+
 	/** 
 	Enable debounce Clock, used to clock the LED blinking
 	*/

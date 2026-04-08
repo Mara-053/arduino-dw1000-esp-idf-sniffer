@@ -2155,4 +2155,48 @@ namespace DW1000Ng {
         free(readBuf);
     }
 	#endif
+		// ── SNIFF mode  ───────────────────
+	void enableSniffMode(uint8_t onTime_PAC, uint8_t offTime_us) {
+		// SNIFF_ONT  [bits 3:0]  = onTime_PAC-1 
+		// SNIFF_OFFT [bits 15:8] = offTime_us  
+		byte sniff[4] = {0, 0, 0, 0};
+		sniff[0] = (onTime_PAC - 1) & 0x0F;
+		sniff[1] = offTime_us;
+		_writeBytesToRegister(0x1D, NO_SUB, sniff, 4);
+
+		byte pmsc[4] = {0, 0, 0, 0};
+		_readBytesFromRegister(0x36, 0x04, pmsc, 4);
+		pmsc[2] |= (1 << 1); // bit 17 = ARX2INIT
+		_writeBytesToRegister(0x36, 0x04, pmsc, 4);
+	}
+
+	void disableSniffMode() {
+		byte sniff[4] = {0, 0, 0, 0};
+		_writeBytesToRegister(0x1D, NO_SUB, sniff, 4);
+
+		byte pmsc[4] = {0, 0, 0, 0};
+		_readBytesFromRegister(0x36, 0x04, pmsc, 4);
+		pmsc[2] &= ~(1 << 1); 
+		_writeBytesToRegister(0x36, 0x04, pmsc, 4);
+	}
+	
+	void printPMSCState() {
+    byte pmsc0[4] = {0};
+    byte pmsc1[4] = {0};
+    _readBytesFromRegister(0x36, 0x00, pmsc0, 4);  // PMSC_CTRL0
+    _readBytesFromRegister(0x36, 0x04, pmsc1, 4);  // PMSC_CTRL1
+	}
+
+	uint32_t readPMSC_CTRL1() {
+		byte pmsc[4] = {0};
+		_readBytesFromRegister(0x36, 0x04, pmsc, 4);
+		return (uint32_t)pmsc[0] | ((uint32_t)pmsc[1]<<8) |
+			((uint32_t)pmsc[2]<<16) | ((uint32_t)pmsc[3]<<24);
+	}
+
+	uint32_t readSniffRegister() {
+        byte sniff[4] = {0, 0, 0, 0};
+        _readBytesFromRegister(0x1D, NO_SUB, sniff, 2);
+        return (uint32_t)sniff[0] | ((uint32_t)sniff[1] << 8);
+    }
 }

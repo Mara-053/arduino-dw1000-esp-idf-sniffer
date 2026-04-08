@@ -1,0 +1,27 @@
+{
+  "name": "arduino-dw1000-esp-idf-sniffer",
+  "version": "1.0.0",
+  "description": "Fork of arduino-dw1000-esp-idf with Sniff Mode support for passive UWB monitoring",
+  "keywords": "dw1000, uwb, sniffer, esp-idf, ranging, localization",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/arduino-dw1000-esp-idf-sniffer.git"
+  },
+  "authors": [
+    {
+      "name": "Michele Biondi, Andrea Salvatori",
+      "role": "Original authors"
+    },
+    {
+      "name": "MARA-053",
+      "maintainer": true,
+      "role": "Sniff Mode implementation"
+    }
+  ],
+  "license": "MIT",
+  "frameworks": ["arduino", "espidf"],
+  "platforms": ["atmelavr", "espressif32", "espressif8266"],
+  "build": {
+    "includeDir": "src"
+  }
+}

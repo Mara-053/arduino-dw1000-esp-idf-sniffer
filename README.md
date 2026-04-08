@@ -1,27 +1,56 @@
-<br/>
 <div align="center">
   <img src="img/logo.png">
 </div>
 <br/>
 <div align="center">
 
-## ESP-IDF Compatible Fork
+## ESP-IDF Compatible Fork with **Sniff Mode**
 ### Arduino library to use Decawave's [DW1000](https://www.decawave.com/product/dw1000-radio-ic/) IC and relative modules.
 
 ![c++11](https://img.shields.io/badge/C%2B%2B-11-brightgreen.svg?&style=for-the-badge)
 ![Arduino](https://img.shields.io/badge/Arduino-%3E%3D1.6.6-blue.svg?&style=for-the-badge)
+![Sniff Mode](https://img.shields.io/badge/Sniff%20Mode-ADDED-brightgreen.svg?&style=for-the-badge)
 
 </div>
 
-Differences with F-Army/arduino-dw1000-ng
-------------
-- Updates all example projects to account for custom SPI
-- Small bug fix in DW1000Ng.cpp 
-- Adds a `component.mk` file so that this can be used as a component library with ESP-IDF
+## 🆕 What's New in This Fork (Sniff Mode)
+
+This fork extends the original [F-Army/arduino-dw1000-ng](https://github.com/F-Army/arduino-dw1000-ng) library with **Sniff Mode** functionality for passive UWB traffic monitoring.
+
+### Added Methods:
+
+- `enableSniffMode(uint8_t onTime_PAC, uint8_t offTime_us)` — enables sniff mode
+- `disableSniffMode()` — disables sniff mode
+- `printPMSCState()` — prints PMSC state for diagnostics
+- `readPMSC_CTRL1()` — reads the PMSC_CTRL1 register
+- `readSniffRegister()` — reads the SNIFF register
+
+### Usage Example:
+
+```cpp
+#include <DW1000Ng.hpp>
+
+// Enable sniff mode with custom parameters
+dw1000.enableSniffMode(4, 500);  // onTime = 4 PAC, offTime = 500 us
+
+// ... capture data ...
+
+Differences with F-Army/arduino-dw1000-ng (original)
+Updates all example projects to account for custom SPI
+
+Small bug fix in DW1000Ng.cpp
+
+Adds a component.mk file so that this can be used as a component library with ESP-IDF
+
+NEW: Adds Sniff Mode functionality (enableSniffMode, disableSniffMode, etc.)
 
 Status
-------------
-This is not actively developed. We are very glad for the pull requests. However, we need help testing the code on as many devices as possible.
+This fork is actively maintained for Sniff Mode functionality. The original library is not actively developed. Pull requests are welcome.
+
+
+
+// Disable sniff mode when done
+dw1000.disableSniffMode();
 
 Differences with thotro/arduino-dw1000
 ------------
